@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the government funded? — Appropriations status</title>
+<meta name="description" content="A clean, ad-free tracker of federal funding: the current deadline, and where each of the 12 FY2027 appropriations bills stands. Sourced only from Congress.gov / govinfo primary records.">
+<style>
+  :root{--ink:#111;--muted:#5a5a5a;--line:#e3e1dc;--bg:#fdfcf8;--card:#fff;--ok:#166534;--warn:#92400e;--bad:#991b1b;--accent:#7c2d12}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:24px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0}
+  .status{font-size:clamp(20px,3.4vw,28px);font-weight:700;margin:22px 0 4px}
+  .status.funded{color:var(--ok)} .status.gap{color:var(--bad)} .status.near{color:var(--warn)}
+  .countdown{font-variant-numeric:tabular-nums;font-size:clamp(40px,9vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px}
+  .countlabel{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card .n{font-size:34px;font-weight:800;line-height:1} .card .l{color:var(--muted);font-size:13px;margin-top:6px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  tr:last-child td{border-bottom:0} .bill{white-space:nowrap;font-weight:600} .ag{color:var(--muted);font-size:13px}
+  .stage{font-weight:700;white-space:nowrap} .stage.Enacted{color:var(--ok)} .stage.Passed{color:#1d4ed8}
+  footer{margin-top:26px;color:var(--muted);font-size:13px} a{color:var(--accent)}
+  @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.ag{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Is the government funded?</h1>
+    <p class="sub">Federal appropriations, without the bloat. Primary sources only — no ads, no punditry.</p>
+  </header>
+
+  <div id="status" class="status">Loading…</div>
+  <div class="countlabel" id="countlabel">Time until funding runs out</div>
+  <div id="countdown" class="countdown">—</div>
+  <p id="detail"></p>
+
+  <div class="grid">
+    <div class="card"><div class="n" id="c-enacted">—</div><div class="l">of 12 FY2027 bills enacted into law</div></div>
+    <div class="card"><div class="n" id="c-house">—</div><div class="l">passed the House</div></div>
+    <div class="card"><div class="n" id="c-senate">—</div><div class="l">passed the Senate</div></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:8px 0 10px">Where the 12 bills stand</h2>
+  <table>
+    <thead><tr><th>Bill</th><th>No.</th><th>Stage</th><th>Latest step</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4">Loading from primary record…</td></tr></tbody>
+  </table>
+
+  <footer>
+    <p id="source"></p>
+    <p>How this works: a small script checks the Government Publishing Office's official Bill Status records
+    (the primary record behind Congress.gov) every hour and rewrites the data file this page reads.
+    The countdown is computed on your device. The page re-checks its data every 15 minutes — leave it open, or just come back.</p>
+    <p>Current law: <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr6500enr/html/BILLS-119hr6500enr.htm">P.L. 119-103, law text (govinfo)</a> ·
+    <a href="https://www.congress.gov/bill/119th-congress/house-bill/6500">H.R. 6500 on Congress.gov</a></p>
+  </footer>
+</main>
+<script>
+const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+let deadline = null, fundedThrough = null;
+function tick(){
+  if(!deadline) return;
+  const ms = deadline - Date.now(), el = document.getElementById("countdown"), st = document.getElementById("status");
+  if(ms <= 0){ el.textContent = "Funding has lapsed"; document.getElementById("countlabel").textContent = "Funding gap — no appropriations law in effect for these agencies"; st.className = "status gap"; st.textContent = "No — not at the regular rate. A funding gap is in effect."; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  el.textContent = `${d} days ${h}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+  st.className = "status " + (d < 7 ? "near" : "funded");
+  st.textContent = d < 7 ? "Yes — for now. The deadline is this week." : "Yes — funded under a stopgap law.";
+}
+async function load(){
+  try{
+    const d = await (await fetch("data.json",{cache:"no-store"})).json();
+    deadline = new Date(d.deadline_instant); fundedThrough = d.funded_through;
+    document.getElementById("detail").innerHTML =
+      `Funding runs through the end of <strong>${fmtDate(d.funded_through)}</strong> under ` +
+      `<strong>P.L. ${d.current_cr.public_law}</strong> (${d.current_cr.bill}, the ${d.current_cr.title}). ` +
+      `Without a new law, a funding gap begins the next day.`;
+    document.getElementById("c-enacted").textContent = d.counts.enacted + " of 12";
+    document.getElementById("c-house").textContent = d.counts.passed_house;
+    document.getElementById("c-senate").textContent = d.counts.passed_senate;
+    document.getElementById("rows").innerHTML = d.bills.map(b => `
+      <tr><td><strong>${b.name}</strong><div class="ag">${b.agencies}</div></td>
+      <td class="bill"><a href="${b.congress_url}">${b.bill}</a></td>
+      <td class="stage ${b.stage.split(" ")[0]}">${b.stage}</td>
+      <td>${b.latest_action.text} <span class="ag">${b.latest_action.date}</span></td></tr>`).join("");
+    document.getElementById("source").textContent =
+      `Source: ${d.source}. Last checked ${new Date(d.generated_at).toLocaleString("en-US",{timeZone:"America/New_York"})} ET. Each bill links to its Congress.gov record.`;
+    tick();
+  }catch(e){ document.getElementById("status").textContent = "Could not load the latest data — refreshing shortly."; }
+}
+load(); setInterval(tick, 1000); setInterval(load, 15*60*1000);
+</script>
+</body>
+</html>

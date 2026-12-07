@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-07T22:20:05+00:00",
+  "source": "U.S. Government Publishing Office (govinfo) Bill Status XML \u2014 the primary record behind Congress.gov",
+  "fiscal_year": 2027,
+  "congress": 119,
+  "funded_through": "2026-12-11",
+  "deadline_instant": "2026-12-12T05:00:00Z",
+  "current_cr": {
+    "type": "hr",
+    "number": 6500,
+    "public_law": "119-103",
+    "title": "Continuing Appropriations and Extensions Act, 2027",
+    "funded_through": "2026-12-11",
+    "bill": "H.R. 6500",
+    "laws": [
+      {
+        "type": "Public Law",
+        "number": "119-103"
+      }
+    ],
+    "latest_action": {
+      "date": "2026-09-02",
+      "text": "Became Public Law No: 119-103."
+    },
+    "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/6500"
+  },
+  "counts": {
+    "enacted": 0,
+    "passed_house": 3,
+    "passed_senate": 0,
+    "total": 12
+  },
+  "bills": [
+    {
+      "name": "Agriculture, Rural Development, FDA",
+      "agencies": "USDA, SNAP & WIC, Food and Drug Administration",
+      "bill": "H.R. 8646",
+      "stage": "Passed House",
+      "latest_action": {
+        "date": "2026-06-08",
+        "text": "Received in the Senate."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8646",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8646.xml"
+    },
+    {
+      "name": "Commerce, Justice, Science",
+      "agencies": "Commerce, Justice / FBI, NASA, National Science Foundation",
+      "bill": "H.R. 8845",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-05-15",
+        "text": "Placed on the Union Calendar, Calendar No. 567."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8845",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8845.xml"
+    },
+    {
+      "name": "Defense",
+      "agencies": "Department of Defense, including military pay",
+      "bill": "H.R. 9495",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-06-26",
+        "text": "Placed on the Union Calendar, Calendar No. 621."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9495",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9495.xml"
+    },
+    {
+      "name": "Energy and Water Development",
+      "agencies": "Department of Energy, Army Corps of Engineers",
+      "bill": "H.R. 9022",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-06-23",
+        "text": "Rules Committee Resolution H. Res. 1377 Reported to House. Rule provides for consideration of H.R. 1181, H.R. 9022, H.R. 8595 and H.R. 9237. The resolution provides for consideration of H.R. 1181 and H.R. 9237 under a closed rule and H.R. 9022 and H.R. 8595 under a structured rule. The resolution provides for one hour of general debate and one motion to recommit on each bill."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9022",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9022.xml"
+    },
+    {
+      "name": "Financial Services and General Government",
+      "agencies": "Treasury / IRS, Executive Office of the President, the federal courts, SBA",
+      "bill": "H.R. 8495",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-04-24",
+        "text": "Placed on the Union Calendar, Calendar No. 540."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8495",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8495.xml"
+    },
+    {
+      "name": "Homeland Security",
+      "agencies": "DHS: TSA, CBP, ICE, FEMA, Coast Guard, CISA",
+      "bill": "H.R. 9310",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-06-12",
+        "text": "Placed on the Union Calendar, Calendar No. 605."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9310",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9310.xml"
+    },
+    {
+      "name": "Interior, Environment",
+      "agencies": "Interior / National Park Service, EPA, Forest Service",
+      "bill": "H.R. 9171",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-06-05",
+        "text": "Placed on the Union Calendar, Calendar No. 599."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9171",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9171.xml"
+    },
+    {
+      "name": "Labor, Health and Human Services, Education",
+      "agencies": "Labor, HHS / NIH & CDC, Education, Social Security operations",
+      "bill": "H.R. 9260",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-06-11",
+        "text": "Placed on the Union Calendar, Calendar No. 604."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9260",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9260.xml"
+    },
+    {
+      "name": "Legislative Branch",
+      "agencies": "Congress, Library of Congress, GAO",
+      "bill": "H.R. 9010",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-05-22",
+        "text": "Placed on the Union Calendar, Calendar No. 580."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9010",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9010.xml"
+    },
+    {
+      "name": "Military Construction, Veterans Affairs",
+      "agencies": "Military construction, Department of Veterans Affairs",
+      "bill": "H.R. 8469",
+      "stage": "Passed House",
+      "latest_action": {
+        "date": "2026-11-20",
+        "text": "Motion to proceed to consideration of measure made in Senate. (consideration: CR S5847)"
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8469",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8469.xml"
+    },
+    {
+      "name": "National Security, Department of State",
+      "agencies": "State Department, passports & consular work, foreign assistance",
+      "bill": "H.R. 8595",
+      "stage": "Passed House",
+      "latest_action": {
+        "date": "2026-07-29",
+        "text": "Received in the Senate."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8595",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8595.xml"
+    },
+    {
+      "name": "Transportation, Housing and Urban Development",
+      "agencies": "Transportation / FAA, Housing and Urban Development",
+      "bill": "H.R. 9170",
+      "stage": "Reported",
+      "latest_action": {
+        "date": "2026-06-05",
+        "text": "Placed on the Union Calendar, Calendar No. 598."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9170",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9170.xml"
+    }
+  ],
+  "errors": []
+}

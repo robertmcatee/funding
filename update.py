@@ -28,7 +28,7 @@ BILLS = [
     ("Commerce, Justice, Science", 8845, "Commerce, Justice / FBI, NASA, National Science Foundation"),
     ("Defense", 9495, "Department of Defense, including military pay"),
     ("Energy and Water Development", 9022, "Department of Energy, Army Corps of Engineers"),
-    ("Financial Services and General Government", 8495, "Treasury / IRS, Executive Office of the President, the federal courts, SBA"),
+    ("Financial Services and General Government", 8495, "The Judiciary — the federal courts — plus Treasury / IRS, Executive Office of the President, SBA"),
     ("Homeland Security", 9310, "DHS: TSA, CBP, ICE, FEMA, Coast Guard, CISA"),
     ("Interior, Environment", 9171, "Interior / National Park Service, EPA, Forest Service"),
     ("Labor, Health and Human Services, Education", 9260, "Labor, HHS / NIH & CDC, Education, Social Security operations"),

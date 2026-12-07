@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:31:27+00:00",
+  "generated_at": "2026-12-07T22:38:44+00:00",
   "source": "U.S. Government Publishing Office (govinfo) Bill Status XML \u2014 the primary record behind Congress.gov",
   "fiscal_year": 2027,
   "congress": 119,
@@ -85,7 +85,7 @@
     },
     {
       "name": "Financial Services and General Government",
-      "agencies": "Treasury / IRS, Executive Office of the President, the federal courts, SBA",
+      "agencies": "The Judiciary \u2014 the federal courts \u2014 plus Treasury / IRS, Executive Office of the President, SBA",
       "bill": "H.R. 8495",
       "stage": "Reported",
       "latest_action": {

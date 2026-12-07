@@ -25,7 +25,9 @@
   tr:last-child td{border-bottom:0} .bill{white-space:nowrap;font-weight:600} .ag{color:var(--muted);font-size:13px}
   .stage{font-weight:700;white-space:nowrap} .stage.Enacted{color:var(--ok)} .stage.Passed{color:#1d4ed8}
   footer{margin-top:26px;color:var(--muted);font-size:13px} a{color:var(--accent)}
-  @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.ag{display:none}}
+  .judiciary{background:#eef4ff;border:1px solid #c7d6f5;border-radius:10px;padding:16px;margin:0 0 26px}
+  .judiciary h2{font-size:18px;margin:0 0 4px} .judiciary p{margin:0}
+  @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -44,6 +46,11 @@
     <div class="card"><div class="n" id="c-enacted">—</div><div class="l">of 12 FY2027 bills enacted into law</div></div>
     <div class="card"><div class="n" id="c-house">—</div><div class="l">passed the House</div></div>
     <div class="card"><div class="n" id="c-senate">—</div><div class="l">passed the Senate</div></div>
+  </div>
+
+  <div class="judiciary">
+    <h2>The Judiciary — the federal courts</h2>
+    <p id="judiciary">Loading…</p>
   </div>
 
   <h2 style="font-size:20px;margin:8px 0 10px">Where the 12 bills stand</h2>
@@ -81,6 +88,11 @@ async function load(){
       `Funding runs through the end of <strong>${fmtDate(d.funded_through)}</strong> under ` +
       `<strong>P.L. ${d.current_cr.public_law}</strong> (${d.current_cr.bill}, the ${d.current_cr.title}). ` +
       `Without a new law, a funding gap begins the next day.`;
+    const fsgg = d.bills.find(b => b.bill === "H.R. 8495");
+    if(fsgg) document.getElementById("judiciary").innerHTML =
+      `The courts have no bill of their own — they are funded inside <strong>${fsgg.name} (${fsgg.bill})</strong>. ` +
+      `That bill's stage: <strong>${fsgg.stage}</strong> — ${fsgg.latest_action.text} <span class="ag">${fsgg.latest_action.date}</span> ` +
+      `Until it (or another law) is enacted, the Judiciary runs on the same stopgap: funded through <strong>${fmtDate(d.funded_through)}</strong> under P.L. ${d.current_cr.public_law}.`;
     document.getElementById("c-enacted").textContent = d.counts.enacted + " of 12";
     document.getElementById("c-house").textContent = d.counts.passed_house;
     document.getElementById("c-senate").textContent = d.counts.passed_senate;

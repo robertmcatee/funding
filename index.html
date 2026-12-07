@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("funding-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the government funded? — Appropriations status</title>
 <meta name="description" content="A clean, ad-free tracker of federal funding: the current deadline, and where each of the 12 FY2027 appropriations bills stands. Sourced only from Congress.gov / govinfo primary records.">
 <style>
-  :root{--ink:#111;--muted:#5a5a5a;--line:#e3e1dc;--bg:#fdfcf8;--card:#fff;--ok:#166534;--warn:#92400e;--bad:#991b1b;--accent:#7c2d12}
-  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  /* Solarized (Ethan Schoonover): light = base3/base2, dark = base03/base02 */
+  :root[data-theme="light"]{--bg:#fdf6e3;--card:#eee8d5;--head:#073642;--ink:#586e75;--muted:#657b83;--line:#d3cbb0;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#268bd2;--passed:#268bd2;--jud-bg:#eee8d5;--jud-line:#268bd2}
+  :root[data-theme="dark"]{--bg:#002b36;--card:#073642;--head:#eee8d5;--ink:#93a1a1;--muted:#839496;--line:#586e75;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#2aa198;--passed:#268bd2;--jud-bg:#073642;--jud-line:#2aa198}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .2s,color .2s}
   main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
-  header{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:24px}
+  header{border-bottom:3px solid var(--head);padding-bottom:14px;margin-bottom:24px}
+  h1,h2{color:var(--head)}
   h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+  #theme-toggle{float:right;background:var(--card);color:var(--head);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  #theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
   .sub{color:var(--muted);margin:0}
   .status{font-size:clamp(20px,3.4vw,28px);font-weight:700;margin:22px 0 4px}
   .status.funded{color:var(--ok)} .status.gap{color:var(--bad)} .status.near{color:var(--warn)}
@@ -23,9 +29,9 @@
   th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   tr:last-child td{border-bottom:0} .bill{white-space:nowrap;font-weight:600} .ag{color:var(--muted);font-size:13px}
-  .stage{font-weight:700;white-space:nowrap} .stage.Enacted{color:var(--ok)} .stage.Passed{color:#1d4ed8}
+  .stage{font-weight:700;white-space:nowrap} .stage.Enacted{color:var(--ok)} .stage.Passed{color:var(--passed)}
   footer{margin-top:26px;color:var(--muted);font-size:13px} a{color:var(--accent)}
-  .judiciary{background:#eef4ff;border:1px solid #c7d6f5;border-radius:10px;padding:16px;margin:0 0 26px}
+  .judiciary{background:var(--jud-bg);border:1px solid var(--jud-line);border-radius:10px;padding:16px;margin:0 0 26px}
   .judiciary h2{font-size:18px;margin:0 0 4px} .judiciary p{margin:0}
   @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}}
 </style>
@@ -33,6 +39,7 @@
 <body>
 <main>
   <header>
+    <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme">Dark</button>
     <h1>Is the government funded?</h1>
     <p class="sub">Federal appropriations, without the bloat. Primary sources only — no ads, no punditry.</p>
   </header>
@@ -69,6 +76,15 @@
   </footer>
 </main>
 <script>
+const toggleBtn = document.getElementById("theme-toggle");
+function syncToggle(){ toggleBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light" : "Dark"; }
+toggleBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem("funding-theme", next); }catch(e){}
+  syncToggle();
+});
+syncToggle();
 const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
 let deadline = null, fundedThrough = null;
 function tick(){

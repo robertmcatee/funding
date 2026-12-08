@@ -10,7 +10,7 @@
   /* Solarized (Ethan Schoonover): light = base3/base2, dark = base03/base02 */
   :root[data-theme="light"]{--bg:#fdf6e3;--card:#eee8d5;--head:#073642;--ink:#586e75;--muted:#657b83;--line:#d3cbb0;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#268bd2;--passed:#268bd2;--jud-bg:#eee8d5;--jud-line:#268bd2}
   :root[data-theme="dark"]{--bg:#002b36;--card:#073642;--head:#eee8d5;--ink:#93a1a1;--muted:#839496;--line:#586e75;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#2aa198;--passed:#268bd2;--jud-bg:#073642;--jud-line:#2aa198}
-  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .2s,color .2s}
+  *{box-sizing:border-box} html,body{overflow-x:hidden} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .2s,color .2s}
   main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
   header{border-bottom:3px solid var(--head);padding-bottom:14px;margin-bottom:24px}
   h1,h2{color:var(--head)}
@@ -20,7 +20,7 @@
   .sub{color:var(--muted);margin:0}
   .status{font-size:clamp(20px,3.4vw,28px);font-weight:700;margin:22px 0 4px}
   .status.funded{color:var(--ok)} .status.gap{color:var(--bad)} .status.near{color:var(--warn)}
-  .countdown{font-variant-numeric:tabular-nums;font-size:clamp(40px,9vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px}
+  .countdown{font-variant-numeric:tabular-nums;font-size:clamp(26px,8.2vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px;white-space:nowrap}
   .countlabel{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
@@ -33,7 +33,18 @@
   footer{margin-top:26px;color:var(--muted);font-size:13px} a{color:var(--accent)}
   .judiciary{background:var(--jud-bg);border:1px solid var(--jud-line);border-radius:10px;padding:16px;margin:0 0 26px}
   .judiciary h2{font-size:18px;margin:0 0 4px} .judiciary p{margin:0}
-  @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){
+    .grid{grid-template-columns:1fr 1fr}
+    .grid .card:last-child{grid-column:1/-1}
+    main{padding:24px 14px 44px}
+    thead{display:none}
+    table{background:none;border:0;border-radius:0;overflow:visible}
+    tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+    td{display:block;border:0;padding:1px 0}
+    td:nth-child(2),td:nth-child(3){display:inline-block;margin-right:16px;padding-top:5px;vertical-align:middle}
+    tr:last-child td{border-bottom:0}
+    .bill,.stage{white-space:normal}
+  }
 </style>
 </head>
 <body>

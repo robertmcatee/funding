@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("funding-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the government funded? — Appropriations status</title>
-<meta name="description" content="A clean, ad-free tracker of federal funding: the current deadline, and where each of the 12 FY2027 appropriations bills stands. Sourced only from Congress.gov / govinfo primary records.">
+<meta name="description" content="A clean, ad-free tracker of federal funding: the current deadline, and where each of the 12 appropriations bills stands. Sourced only from Congress.gov / govinfo primary records.">
 <style>
   /* Solarized (Ethan Schoonover): light = base3/base2, dark = base03/base02 */
   :root[data-theme="light"]{--bg:#fdf6e3;--card:#eee8d5;--head:#073642;--ink:#586e75;--muted:#657b83;--line:#d3cbb0;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#268bd2;--passed:#268bd2;--jud-bg:#eee8d5;--jud-line:#268bd2}
@@ -59,9 +59,10 @@
   <div class="countlabel" id="countlabel">Time until funding runs out</div>
   <div id="countdown" class="countdown">—</div>
   <p id="detail"></p>
+  <div id="banner" class="banner"></div>
 
   <div class="grid">
-    <div class="card"><div class="n" id="c-enacted">—</div><div class="l">of 12 FY2027 bills enacted into law</div></div>
+    <div class="card"><div class="n" id="c-enacted">—</div><div class="l">of 12 bills enacted for the full year</div></div>
     <div class="card"><div class="n" id="c-house">—</div><div class="l">passed the House</div></div>
     <div class="card"><div class="n" id="c-senate">—</div><div class="l">passed the Senate</div></div>
   </div>
@@ -77,13 +78,16 @@
     <tbody id="rows"><tr><td colspan="4">Loading from primary record…</td></tr></tbody>
   </table>
 
+  <h2 style="font-size:20px;margin:26px 0 10px">What changed recently</h2>
+  <ul id="recent" class="recent"><li>Loading…</li></ul>
+
   <footer>
     <p id="source"></p>
-    <p>How this works: a small script checks the Government Publishing Office's official Bill Status records
-    (the primary record behind Congress.gov) every hour and rewrites the data file this page reads.
+    <p>How this works: a small script discovers stopgaps and appropriations bills in the Government Publishing Office's official Bill Status records,
+    reads the dates from the measures' own text, checks White House signing notices (Bill Status can lag a signing),
+    and rewrites the data file this page reads every hour. If the record cannot confirm a date, this page says so instead of guessing.
     The countdown is computed on your device. The page re-checks its data every 15 minutes — leave it open, or just come back.</p>
-    <p>Current law: <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr6500enr/html/BILLS-119hr6500enr.htm">P.L. 119-103, law text (govinfo)</a> ·
-    <a href="https://www.congress.gov/bill/119th-congress/house-bill/6500">H.R. 6500 on Congress.gov</a></p>
+    <p id="current-law"></p>
   </footer>
 </main>
 <script>
@@ -96,44 +100,77 @@ toggleBtn.addEventListener("click", () => {
   syncToggle();
 });
 syncToggle();
-const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-let deadline = null, fundedThrough = null;
+const fmtDate = iso => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}) : "—";
+const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D = null;
 function tick(){
-  if(!deadline) return;
-  const ms = deadline - Date.now(), el = document.getElementById("countdown"), st = document.getElementById("status");
-  if(ms <= 0){ el.textContent = "Funding has lapsed"; document.getElementById("countlabel").textContent = "Funding gap — no appropriations law in effect for these agencies"; st.className = "status gap"; st.textContent = "No — not at the regular rate. A funding gap is in effect."; return; }
-  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
-  el.textContent = `${d} days ${h}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
-  st.className = "status " + (d < 7 ? "near" : "funded");
-  st.textContent = d < 7 ? "Yes — for now. The deadline is this week." : "Yes — funded under a stopgap law.";
+  if(!D) return;
+  const el=document.getElementById("countdown"), st=document.getElementById("status"),
+        lab=document.getElementById("countlabel"), s=D.status||{}, n=D.counts.enacted;
+  const deadline=D.deadline_instant?new Date(D.deadline_instant):null;
+  const ms=deadline?deadline-Date.now():null;
+  const lapsedNow = ["lapse","partial_lapse"].includes(s.state) || (ms!==null && ms<=0 && s.state==="funded");
+  if(s.confidence==="unconfirmed" || s.state==="unknown"){
+    st.className="status near"; st.textContent="Status unconfirmed — the primary record does not settle it yet.";
+    el.textContent="—"; lab.textContent="Last known data below; no confident headline until the record confirms it"; return;
+  }
+  if(s.state==="full_year"){
+    st.className="status funded"; st.textContent="Yes — all 12 bills enacted for the full year.";
+    el.textContent="Funded"; lab.textContent="Through "+fmtDate(s.deadline); return;
+  }
+  if(lapsedNow){
+    const day=s.lapse_day || Math.max(1,Math.ceil(-ms/864e5));
+    st.className="status gap";
+    const lapsed=(s.lapsed_keys||[]).length || (D.counts.lapsed||0);
+    st.textContent=(lapsed && lapsed<12?`Partly. ${12-lapsed} of 12 bills are funded; ${lapsed} ${lapsed===1?"is":"are"} in a funding gap.`:"No — a funding gap is in effect.");
+    el.textContent=`Day ${day}`; lab.textContent="Since funding expired at the end of "+fmtDate(s.deadline); return;
+  }
+  if(ms===null){el.textContent="—";return;}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
+  el.textContent=`${d} days ${h}h ${String(m).padStart(2,"0")}m ${String(sec).padStart(2,"0")}s`;
+  lab.textContent="Time until the next funding deadline (Eastern)";
+  st.className="status "+(d<7?"near":"funded");
+  st.textContent=d<7?"Yes — for now. A deadline falls this week.":(n?`Yes — ${n} of 12 bills full-year, the rest on a stopgap.`:"Yes — funded under a stopgap law.");
 }
 async function load(){
   try{
-    const d = await (await fetch("data.json",{cache:"no-store"})).json();
-    deadline = new Date(d.deadline_instant); fundedThrough = d.funded_through;
-    document.getElementById("detail").innerHTML =
-      `Funding runs through the end of <strong>${fmtDate(d.funded_through)}</strong> under ` +
-      `<strong>P.L. ${d.current_cr.public_law}</strong> (${d.current_cr.bill}, the ${d.current_cr.title}). ` +
-      `Without a new law, a funding gap begins the next day.`;
-    const fsgg = d.bills.find(b => b.bill === "H.R. 8495");
-    if(fsgg) document.getElementById("judiciary").innerHTML =
-      `The courts have no bill of their own — they are funded inside <strong>${fsgg.name} (${fsgg.bill})</strong>. ` +
-      `That bill's stage: <strong>${fsgg.stage}</strong> — ${fsgg.latest_action.text} <span class="ag">${fsgg.latest_action.date}</span> ` +
-      `Until it (or another law) is enacted, the Judiciary runs on the same stopgap: funded through <strong>${fmtDate(d.funded_through)}</strong> under P.L. ${d.current_cr.public_law}.`;
-    document.getElementById("c-enacted").textContent = d.counts.enacted + " of 12";
-    document.getElementById("c-house").textContent = d.counts.passed_house;
-    document.getElementById("c-senate").textContent = d.counts.passed_senate;
-    document.getElementById("rows").innerHTML = d.bills.map(b => `
-      <tr><td><strong>${b.name}</strong><div class="ag">${b.agencies}</div></td>
-      <td class="bill"><a href="${b.congress_url}">${b.bill}</a></td>
-      <td class="stage ${b.stage.split(" ")[0]}">${b.stage}</td>
-      <td>${b.latest_action.text} <span class="ag">${b.latest_action.date}</span></td></tr>`).join("");
-    document.getElementById("source").textContent =
-      `Source: ${d.source}. Last checked ${new Date(d.generated_at).toLocaleString("en-US",{timeZone:"America/New_York"})} ET. Each bill links to its Congress.gov record.`;
+    D=await (await fetch("data.json",{cache:"no-store"})).json();
+    const s=D.status||{}, cr=D.current_cr, banner=document.getElementById("banner"), notes=[];
+    const ageH=(Date.now()-new Date(D.generated_at))/36e5;
+    if(ageH>3) notes.push(`<strong>Stale data:</strong> the hourly updater last succeeded ${Math.floor(ageH)} hours ago. Treat the headline as last-known, not live.`);
+    (s.warnings||[]).forEach(w=>notes.push(esc(w)));
+    (D.pending||[]).forEach(m=>notes.push(`<strong>Not yet law:</strong> <a href="${esc(m.congress_url)}">${esc(m.bill)}</a> — ${esc(m.stage.toLowerCase())}${m.funded_through?`, would fund through ${fmtDate(m.funded_through)}`:""}. It does not change funding unless enacted.`));
+    banner.style.display=notes.length?"block":"none";
+    banner.className="banner"+(ageH>3||s.confidence==="unconfirmed"?" bad":"");
+    banner.innerHTML=notes.join("<br>");
+    document.getElementById("detail").innerHTML = cr ?
+      `Next deadline: the end of <strong>${fmtDate(s.deadline)}</strong>, Eastern. Current stopgap: <strong><a href="${esc(cr.congress_url)}">${esc(cr.bill)}</a></strong>, the ${esc(cr.title)}${cr.laws&&cr.laws.length?` (P.L. ${esc(cr.laws[0].number)})`:cr.signed?` (signed ${fmtDate(cr.signed.date)}; public-law number not yet in Bill Status)`:""}. Fiscal year ${D.fiscal_year}.` :
+      `Fiscal year ${D.fiscal_year}. No current stopgap in the confirmed record.`;
+    const f=D.bills.find(b=>b.key==="fsgg");
+    if(f) document.getElementById("judiciary").innerHTML=
+      `The courts have no bill of their own — they are funded inside <strong>${esc(f.name)} (${esc(f.bill)})</strong>. `+
+      (f.funding==="full_year"?`Enacted for the full year, through <strong>${fmtDate(f.funded_through)}</strong>.`:
+       f.funding==="lapsed"?`<span class="fund-lapsed">That funding lapsed at the end of ${fmtDate(f.funded_through)}.</span>`:
+       `That bill is <strong>${esc(f.stage.toLowerCase())}</strong>; the Judiciary runs on the stopgap through <strong>${fmtDate(f.funded_through)}</strong>.`);
+    document.getElementById("c-enacted").textContent=D.counts.enacted+" of 12";
+    document.getElementById("c-house").textContent=D.counts.passed_house;
+    document.getElementById("c-senate").textContent=D.counts.passed_senate;
+    document.getElementById("rows").innerHTML=D.bills.map(b=>`
+      <tr><td><strong>${esc(b.name)}</strong><div class="ag">${esc(b.agencies)}</div></td>
+      <td class="bill"><a href="${esc(b.congress_url)}">${esc(b.bill)}</a></td>
+      <td class="stage ${esc(b.stage.split(" ")[0])}">${esc(b.stage)}<div class="ag fund-${esc(b.funding||"")}">${b.funding==="full_year"?"full year":b.funding==="lapsed"?"lapsed":b.funding==="stopgap"?"stopgap":""}${b.funded_through?" · "+esc(b.funded_through):""}</div></td>
+      <td>${esc(b.latest_action.text)} <span class="ag">${esc(b.latest_action.date)}</span></td></tr>`).join("");
+    document.getElementById("recent").innerHTML=(D.recent||[]).length?
+      D.recent.map(r=>`<li><strong>${esc(r.bill)}</strong> — ${esc(r.text)} <span class="ag">${esc(r.date)}</span></li>`).join(""):
+      "<li>No major funding actions in the last 45 days.</li>";
+    document.getElementById("source").textContent=
+      `Source: ${D.source}. Last checked ${new Date(D.generated_at).toLocaleString("en-US",{timeZone:"America/New_York"})} ET. Each bill links to its Congress.gov record.`;
+    document.getElementById("current-law").innerHTML=cr&&cr.text_url?
+      `Current stopgap text: <a href="${esc(cr.text_url)}">${esc(cr.bill)} on govinfo</a>`:"";
     tick();
-  }catch(e){ document.getElementById("status").textContent = "Could not load the latest data — refreshing shortly."; }
+  }catch(e){document.getElementById("status").textContent="Could not load the latest data — refreshing shortly.";}
 }
-load(); setInterval(tick, 1000); setInterval(load, 15*60*1000);
+load(); setInterval(tick,1000); setInterval(load,15*60*1000);
 </script>
 </body>
 </html>

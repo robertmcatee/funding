@@ -1,39 +1,418 @@
 {
-  "generated_at": "2026-12-12T14:42:46+00:00",
-  "source": "U.S. Government Publishing Office (govinfo) Bill Status XML \u2014 the primary record behind Congress.gov",
+  "generated_at": "2026-12-12T20:55:51+00:00",
+  "last_discovery_at": "2026-12-12T20:55:51+00:00",
+  "source": "U.S. Government Publishing Office (govinfo) Bill Status records and bill text, plus White House signing notices \u2014 primary sources only",
   "fiscal_year": 2027,
   "congress": 119,
-  "funded_through": "2026-12-11",
-  "deadline_instant": "2026-12-12T05:00:00Z",
+  "congresses": [
+    119,
+    120
+  ],
+  "status": {
+    "state": "funded",
+    "deadline": "2027-03-19",
+    "lapse_day": null,
+    "lapsed_keys": [],
+    "confidence": "confirmed",
+    "warnings": [],
+    "presented_unsigned": []
+  },
+  "funded_through": "2027-03-19",
+  "deadline_instant": "2027-03-20T04:00:00Z",
   "current_cr": {
+    "congress": 119,
     "type": "hr",
-    "number": 6500,
-    "public_law": "119-103",
-    "title": "Continuing Appropriations and Extensions Act, 2027",
-    "funded_through": "2026-12-11",
-    "bill": "H.R. 6500",
-    "laws": [
+    "number": 1520,
+    "bill": "H.R. 1520",
+    "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+    "latest_action": {
+      "date": "2026-12-11",
+      "text": "Presented to President."
+    },
+    "laws": [],
+    "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+    "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml",
+    "stage": "Enacted",
+    "signed": {
+      "date": "2026-12-12",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+      "title": "Congressional Bill H.R. 1520 Signed into Law"
+    },
+    "actions": [
       {
-        "type": "Public Law",
-        "number": "119-103"
+        "date": "2026-12-11",
+        "text": "Presented to President."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Presented to President."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Message on Senate action sent to the House."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Resolving differences -- Senate actions: Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Motion to table the motion to concur in the House amendment to the Senate amendment to H.R. 1520 with an amendment (SA 7051) agreed to in Senate by Voice Vote."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Motion to waive all applicable budgetary discipline with respect to the measure (the motion to concur in the House amendment to the Senate amendment to H.R. 1520) agreed to in Senate by Yea-Nay Vote. 70 - 25. Record Vote Number: 304."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Motion to waive all applicable budgetary discipline with respect to the measure made in Senate."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Point of order that Division I, section 101, of the measure, violates section 306 of the Congressional Budget Act raised in Senate."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Motion by Senator Thune to refer to Senate Committee on Appropriations with instructions to report back forthwith with the following amendment (SA 7053) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 in Senate."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Considered by Senate."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Cloture on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 invoked in Senate by Yea-Nay Vote. 85 - 14. Record Vote Number: 303."
       }
     ],
-    "latest_action": {
-      "date": "2026-09-02",
-      "text": "Became Public Law No: 119-103."
+    "cr": {
+      "section_101": {},
+      "default_date": "2027-03-19",
+      "exception_date": null,
+      "exception_paragraphs": [],
+      "amendment": true,
+      "strikes_exception": false
     },
-    "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/6500"
+    "full_year": [
+      "legislative",
+      "milcon"
+    ],
+    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520eah/html/BILLS-119hr1520eah.htm",
+    "funded_through": "2027-03-19"
   },
+  "pending": [],
+  "measures": [
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": 1520,
+      "bill": "H.R. 1520",
+      "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+      "latest_action": {
+        "date": "2026-12-11",
+        "text": "Presented to President."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml",
+      "stage": "Enacted",
+      "signed": {
+        "date": "2026-12-12",
+        "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+        "title": "Congressional Bill H.R. 1520 Signed into Law"
+      },
+      "actions": [
+        {
+          "date": "2026-12-11",
+          "text": "Presented to President."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Presented to President."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Message on Senate action sent to the House."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Resolving differences -- Senate actions: Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Motion to table the motion to concur in the House amendment to the Senate amendment to H.R. 1520 with an amendment (SA 7051) agreed to in Senate by Voice Vote."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Motion to waive all applicable budgetary discipline with respect to the measure (the motion to concur in the House amendment to the Senate amendment to H.R. 1520) agreed to in Senate by Yea-Nay Vote. 70 - 25. Record Vote Number: 304."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Motion to waive all applicable budgetary discipline with respect to the measure made in Senate."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Point of order that Division I, section 101, of the measure, violates section 306 of the Congressional Budget Act raised in Senate."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Motion by Senator Thune to refer to Senate Committee on Appropriations with instructions to report back forthwith with the following amendment (SA 7053) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 in Senate."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Considered by Senate."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Cloture on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 invoked in Senate by Yea-Nay Vote. 85 - 14. Record Vote Number: 303."
+        }
+      ],
+      "cr": {
+        "section_101": {},
+        "default_date": "2027-03-19",
+        "exception_date": null,
+        "exception_paragraphs": [],
+        "amendment": true,
+        "strikes_exception": false
+      },
+      "full_year": [
+        "legislative",
+        "milcon"
+      ],
+      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520eah/html/BILLS-119hr1520eah.htm",
+      "funded_through": "2027-03-19"
+    },
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": 6500,
+      "bill": "H.R. 6500",
+      "title": "Continuing Appropriations and Extensions Act, 2027",
+      "latest_action": {
+        "date": "2026-09-02",
+        "text": "Became Public Law No: 119-103."
+      },
+      "laws": [
+        {
+          "type": "Public Law",
+          "number": "119-103"
+        }
+      ],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/6500",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6500.xml",
+      "stage": "Enacted",
+      "signed": null,
+      "actions": [
+        {
+          "date": "2026-09-02",
+          "text": "Became Public Law No: 119-103."
+        },
+        {
+          "date": "2026-09-02",
+          "text": "Became Public Law No: 119-103."
+        },
+        {
+          "date": "2026-09-02",
+          "text": "Signed by President."
+        },
+        {
+          "date": "2026-09-02",
+          "text": "Signed by President."
+        },
+        {
+          "date": "2026-09-02",
+          "text": "Presented to President."
+        },
+        {
+          "date": "2026-09-02",
+          "text": "Presented to President."
+        },
+        {
+          "date": "2026-09-01",
+          "text": "Motion to reconsider laid on the table Agreed to without objection."
+        },
+        {
+          "date": "2026-09-01",
+          "text": "On motion that the House suspend the rules and agree to the Senate amendments Agreed to by the Yeas and Nays: (2/3 required): 370 - 48 (Roll no. 286). (consideration: CR H5387; text: CR H5377-5383)"
+        },
+        {
+          "date": "2026-09-01",
+          "text": "Resolving differences -- House actions: On motion that the House suspend the rules and agree to the Senate amendments Agreed to by the Yeas and Nays: (2/3 required): 370 - 48 (Roll no. 286). (consideration: CR H5387; text: CR H5377-5383)"
+        },
+        {
+          "date": "2026-09-01",
+          "text": "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the chair announced that further proceedings on the motion would be postponed."
+        },
+        {
+          "date": "2026-09-01",
+          "text": "DEBATE - The House proceeded with forty minutes of debate on motion to agree to the Senate amendments to H.R. 6500."
+        },
+        {
+          "date": "2026-09-01",
+          "text": "Mr. Cole moved that the House suspend the rules and agree to the Senate amendments. (consideration: CR H5377-5385)"
+        }
+      ],
+      "cr": {
+        "section_101": {
+          "1": "agriculture",
+          "2": "cjs",
+          "3": "defense",
+          "4": "energy",
+          "5": "fsgg",
+          "6": "homeland",
+          "7": "interior",
+          "8": "labor",
+          "9": "legislative",
+          "10": "milcon",
+          "11": "state",
+          "12": "thud"
+        },
+        "default_date": "2026-12-11",
+        "exception_date": null,
+        "exception_paragraphs": [],
+        "amendment": false,
+        "strikes_exception": false
+      },
+      "full_year": [],
+      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6500enr/html/BILLS-119hr6500enr.htm",
+      "funded_through": "2026-12-11"
+    },
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": 9770,
+      "bill": "H.R. 9770",
+      "title": "Continuing Appropriations Act, 2027",
+      "latest_action": {
+        "date": "2026-07-22",
+        "text": "Received in the Senate."
+      },
+      "laws": [],
+      "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9770",
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9770.xml",
+      "stage": "Passed House",
+      "signed": null,
+      "actions": [
+        {
+          "date": "2026-07-22",
+          "text": "Received in the Senate."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "Motion to reconsider laid on the table Agreed to without objection."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "On passage Passed by the Yeas and Nays: 220 - 205 (Roll no. 272). (text: CR H4731-4733)"
+        },
+        {
+          "date": "2026-07-21",
+          "text": "Passed/agreed to in House: On passage Passed by the Yeas and Nays: 220 - 205 (Roll no. 272)."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "Considered as unfinished business. (consideration: CR H5019-5020)"
+        },
+        {
+          "date": "2026-07-21",
+          "text": "POSTPONED PROCEEDINGS - At the conclusion of debate on H.R. 9770, the Chair put the question on passage of the bill and by voice vote, announced the ayes had prevailed. Ms. DeLauro demanded the yeas and nays and the Chair postponed further proceedings until a time to be announced."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "The previous question was ordered pursuant to the rule."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "DEBATE - The House proceeded with one hour of debate on H.R. 9770."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "Rule provides for consideration of H.R. 8800, H.R. 8884, H. Con. Res. 113, H.R. 7008, H.R. 6955 and H.R. 9770. The resolution provides for consideration of H.R. 8800 under a structured rule and for consideration of H.R. 8884, H. Con. Res. 113, H.R. 7008, H.R. 6955, and H.R. 9770 under a closed rule, with one hour of debate on each measure and one motion to recommit on H.R. 8800, H.R. 8884, H.R. 7008, H.R. 6955, and H.R. 9770."
+        },
+        {
+          "date": "2026-07-21",
+          "text": "Considered under the provisions of rule H. Res. 1438. (consideration: CR H4731-4736)"
+        },
+        {
+          "date": "2026-07-21",
+          "text": "Rule H. Res. 1438 passed House."
+        },
+        {
+          "date": "2026-07-20",
+          "text": "Rules Committee Resolution H. Res. 1438 Reported to House. Rule provides for consideration of H.R. 8800, H.R. 8884, H. Con. Res. 113, H.R. 7008, H.R. 6955 and H.R. 9770. The resolution provides for consideration of H.R. 8800 under a structured rule and for consideration of H.R. 8884, H. Con. Res. 113, H.R. 7008, H.R. 6955, and H.R. 9770 under a closed rule, with one hour of debate on each measure and one motion to recommit on H.R. 8800, H.R. 8884, H.R. 7008, H.R. 6955, and H.R. 9770."
+        }
+      ],
+      "cr": {
+        "section_101": {
+          "1": "agriculture",
+          "2": "cjs",
+          "3": "defense",
+          "4": "energy",
+          "5": "fsgg",
+          "6": "homeland",
+          "7": "interior",
+          "8": "labor",
+          "9": "legislative",
+          "10": "milcon",
+          "11": "state",
+          "12": "thud"
+        },
+        "default_date": "2026-12-04",
+        "exception_date": null,
+        "exception_paragraphs": [],
+        "amendment": false,
+        "strikes_exception": false
+      },
+      "full_year": [],
+      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9770eh/html/BILLS-119hr9770eh.htm",
+      "funded_through": "2026-12-04"
+    }
+  ],
+  "recent": [
+    {
+      "bill": "H.R. 1520",
+      "date": "2026-12-12",
+      "text": "Signed into law (White House notice)."
+    },
+    {
+      "bill": "H.R. 1520",
+      "date": "2026-12-11",
+      "text": "Presented to President."
+    },
+    {
+      "bill": "H.R. 1520",
+      "date": "2026-12-11",
+      "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+    },
+    {
+      "bill": "H.R. 1520",
+      "date": "2026-12-11",
+      "text": "Resolving differences -- Senate actions: Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+    }
+  ],
   "counts": {
-    "enacted": 0,
-    "passed_house": 3,
-    "passed_senate": 0,
+    "enacted": 2,
+    "passed_house": 4,
+    "passed_senate": 2,
+    "full_year": 2,
+    "lapsed": 0,
     "total": 12
   },
   "bills": [
     {
+      "key": "agriculture",
       "name": "Agriculture, Rural Development, FDA",
       "agencies": "USDA, SNAP & WIC, Food and Drug Administration",
+      "congress": 119,
+      "type": "hr",
+      "number": 8646,
       "bill": "H.R. 8646",
       "stage": "Passed House",
       "latest_action": {
@@ -42,11 +421,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8646",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8646.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8646.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "cjs",
       "name": "Commerce, Justice, Science",
       "agencies": "Commerce, Justice / FBI, NASA, National Science Foundation",
+      "congress": 119,
+      "type": "hr",
+      "number": 8845,
       "bill": "H.R. 8845",
       "stage": "Reported",
       "latest_action": {
@@ -55,11 +440,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8845",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8845.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8845.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "defense",
       "name": "Defense",
       "agencies": "Department of Defense, including military pay",
+      "congress": 119,
+      "type": "hr",
+      "number": 9495,
       "bill": "H.R. 9495",
       "stage": "Reported",
       "latest_action": {
@@ -68,11 +459,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9495",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9495.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9495.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "energy",
       "name": "Energy and Water Development",
       "agencies": "Department of Energy, Army Corps of Engineers",
+      "congress": 119,
+      "type": "hr",
+      "number": 9022,
       "bill": "H.R. 9022",
       "stage": "Reported",
       "latest_action": {
@@ -81,11 +478,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9022",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9022.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9022.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "fsgg",
       "name": "Financial Services and General Government",
       "agencies": "The Judiciary \u2014 the federal courts \u2014 plus Treasury / IRS, Executive Office of the President, SBA",
+      "congress": 119,
+      "type": "hr",
+      "number": 8495,
       "bill": "H.R. 8495",
       "stage": "Reported",
       "latest_action": {
@@ -94,11 +497,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8495",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8495.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8495.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "homeland",
       "name": "Homeland Security",
       "agencies": "DHS: TSA, CBP, ICE, FEMA, Coast Guard, CISA",
+      "congress": 119,
+      "type": "hr",
+      "number": 9310,
       "bill": "H.R. 9310",
       "stage": "Reported",
       "latest_action": {
@@ -107,11 +516,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9310",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9310.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9310.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "interior",
       "name": "Interior, Environment",
       "agencies": "Interior / National Park Service, EPA, Forest Service",
+      "congress": 119,
+      "type": "hr",
+      "number": 9171,
       "bill": "H.R. 9171",
       "stage": "Reported",
       "latest_action": {
@@ -120,11 +535,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9171",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9171.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9171.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "labor",
       "name": "Labor, Health and Human Services, Education",
       "agencies": "Labor, HHS / NIH & CDC, Education, Social Security operations",
+      "congress": 119,
+      "type": "hr",
+      "number": 9260,
       "bill": "H.R. 9260",
       "stage": "Reported",
       "latest_action": {
@@ -133,37 +554,57 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9260",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9260.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9260.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "legislative",
       "name": "Legislative Branch",
       "agencies": "Congress, Library of Congress, GAO",
+      "congress": 119,
+      "type": "hr",
+      "number": 9010,
       "bill": "H.R. 9010",
-      "stage": "Reported",
+      "stage": "Enacted",
       "latest_action": {
-        "date": "2026-05-22",
-        "text": "Placed on the Union Calendar, Calendar No. 580."
+        "date": "2026-12-12",
+        "text": "Enacted for the full year inside H.R. 1520."
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9010",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9010.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9010.xml",
+      "enacted_via": "H.R. 1520",
+      "funding": "full_year",
+      "funded_through": "2027-09-30"
     },
     {
+      "key": "milcon",
       "name": "Military Construction, Veterans Affairs",
       "agencies": "Military construction, Department of Veterans Affairs",
+      "congress": 119,
+      "type": "hr",
+      "number": 8469,
       "bill": "H.R. 8469",
-      "stage": "Passed House",
+      "stage": "Enacted",
       "latest_action": {
-        "date": "2026-11-20",
-        "text": "Motion to proceed to consideration of measure made in Senate. (consideration: CR S5847)"
+        "date": "2026-12-12",
+        "text": "Enacted for the full year inside H.R. 1520."
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8469",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8469.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8469.xml",
+      "enacted_via": "H.R. 1520",
+      "funding": "full_year",
+      "funded_through": "2027-09-30"
     },
     {
+      "key": "state",
       "name": "National Security, Department of State",
       "agencies": "State Department, passports & consular work, foreign assistance",
+      "congress": 119,
+      "type": "hr",
+      "number": 8595,
       "bill": "H.R. 8595",
       "stage": "Passed House",
       "latest_action": {
@@ -172,11 +613,17 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/8595",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8595.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8595.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     },
     {
+      "key": "thud",
       "name": "Transportation, Housing and Urban Development",
       "agencies": "Transportation / FAA, Housing and Urban Development",
+      "congress": 119,
+      "type": "hr",
+      "number": 9170,
       "bill": "H.R. 9170",
       "stage": "Reported",
       "latest_action": {
@@ -185,7 +632,9 @@
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/9170",
-      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9170.xml"
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9170.xml",
+      "funding": "stopgap",
+      "funded_through": "2027-03-19"
     }
   ],
   "errors": []

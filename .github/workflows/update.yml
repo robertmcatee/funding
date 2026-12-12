@@ -1,17 +1,31 @@
 name: Refresh appropriations data
-# Primary-source refresh: pulls govinfo Bill Status XML and commits data.json.
-# Hourly normally; the page itself re-reads data.json every 15 minutes.
+# Primary-source refresh: update.py derives the fiscal year and Congress(es),
+# discovers the 12 regular bills and any CR/omnibus vehicles from govinfo's
+# bulk Bill Status archives, parses the enacted texts, and commits data.json.
+# Hourly; discovery itself runs every ~5 hours, and every run near or past a
+# deadline. The page re-reads data.json every 15 minutes.
 on:
   schedule: [{ cron: "7 * * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
+concurrency: { group: funding-update, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.x" }
+      # Bulk Bill Status zips, refreshed conditionally (If-Modified-Since /
+      # If-None-Match) by update.py; a new cache each run, restored from the
+      # latest previous one. .cache is never committed.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: funding-billstatus-${{ github.run_id }}
+          restore-keys: funding-billstatus-
+      - run: python3 -m unittest test_update
       - run: python3 update.py
       - name: Commit if changed
         run: |

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T07:34:59+00:00",
-  "last_discovery_at": "2026-12-15T07:34:59+00:00",
+  "generated_at": "2026-12-16T03:40:33+00:00",
+  "last_discovery_at": "2026-12-16T03:40:33+00:00",
   "source": "U.S. Government Publishing Office (govinfo) Bill Status records and bill text, plus White House signing notices \u2014 primary sources only",
   "fiscal_year": 2027,
   "congress": 119,
@@ -26,8 +26,8 @@
     "bill": "H.R. 1520",
     "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
     "latest_action": {
-      "date": "2026-12-11",
-      "text": "Presented to President."
+      "date": "2026-12-12",
+      "text": "Signed by President."
     },
     "laws": [],
     "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
@@ -39,6 +39,14 @@
       "title": "Congressional Bill H.R. 1520 Signed into Law"
     },
     "actions": [
+      {
+        "date": "2026-12-12",
+        "text": "Signed by President."
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Signed by President."
+      },
       {
         "date": "2026-12-11",
         "text": "Presented to President."
@@ -53,7 +61,7 @@
       },
       {
         "date": "2026-12-11",
-        "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+        "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305. (consideration: CR S6393)"
       },
       {
         "date": "2026-12-11",
@@ -65,7 +73,7 @@
       },
       {
         "date": "2026-12-11",
-        "text": "Motion to waive all applicable budgetary discipline with respect to the measure (the motion to concur in the House amendment to the Senate amendment to H.R. 1520) agreed to in Senate by Yea-Nay Vote. 70 - 25. Record Vote Number: 304."
+        "text": "Motion to waive all applicable budgetary discipline with respect to the measure (the motion to concur in the House amendment to the Senate amendment to H.R. 1520) agreed to in Senate by Yea-Nay Vote. 70 - 25. Record Vote Number: 304. (CR S6393)"
       },
       {
         "date": "2026-12-11",
@@ -78,14 +86,6 @@
       {
         "date": "2026-12-11",
         "text": "Motion by Senator Thune to refer to Senate Committee on Appropriations with instructions to report back forthwith with the following amendment (SA 7053) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 in Senate."
-      },
-      {
-        "date": "2026-12-11",
-        "text": "Considered by Senate."
-      },
-      {
-        "date": "2026-12-11",
-        "text": "Cloture on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 invoked in Senate by Yea-Nay Vote. 85 - 14. Record Vote Number: 303."
       }
     ],
     "cr": {
@@ -100,7 +100,7 @@
       "legislative",
       "milcon"
     ],
-    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520eah/html/BILLS-119hr1520eah.htm",
+    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm",
     "funded_through": "2027-03-19"
   },
   "pending": [],
@@ -112,8 +112,8 @@
       "bill": "H.R. 1520",
       "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
       "latest_action": {
-        "date": "2026-12-11",
-        "text": "Presented to President."
+        "date": "2026-12-12",
+        "text": "Signed by President."
       },
       "laws": [],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
@@ -125,6 +125,14 @@
         "title": "Congressional Bill H.R. 1520 Signed into Law"
       },
       "actions": [
+        {
+          "date": "2026-12-12",
+          "text": "Signed by President."
+        },
+        {
+          "date": "2026-12-12",
+          "text": "Signed by President."
+        },
         {
           "date": "2026-12-11",
           "text": "Presented to President."
@@ -139,7 +147,7 @@
         },
         {
           "date": "2026-12-11",
-          "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+          "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305. (consideration: CR S6393)"
         },
         {
           "date": "2026-12-11",
@@ -151,7 +159,7 @@
         },
         {
           "date": "2026-12-11",
-          "text": "Motion to waive all applicable budgetary discipline with respect to the measure (the motion to concur in the House amendment to the Senate amendment to H.R. 1520) agreed to in Senate by Yea-Nay Vote. 70 - 25. Record Vote Number: 304."
+          "text": "Motion to waive all applicable budgetary discipline with respect to the measure (the motion to concur in the House amendment to the Senate amendment to H.R. 1520) agreed to in Senate by Yea-Nay Vote. 70 - 25. Record Vote Number: 304. (CR S6393)"
         },
         {
           "date": "2026-12-11",
@@ -164,14 +172,6 @@
         {
           "date": "2026-12-11",
           "text": "Motion by Senator Thune to refer to Senate Committee on Appropriations with instructions to report back forthwith with the following amendment (SA 7053) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 in Senate."
-        },
-        {
-          "date": "2026-12-11",
-          "text": "Considered by Senate."
-        },
-        {
-          "date": "2026-12-11",
-          "text": "Cloture on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 invoked in Senate by Yea-Nay Vote. 85 - 14. Record Vote Number: 303."
         }
       ],
       "cr": {
@@ -186,7 +186,7 @@
         "legislative",
         "milcon"
       ],
-      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520eah/html/BILLS-119hr1520eah.htm",
+      "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm",
       "funded_through": "2027-03-19"
     },
     {
@@ -379,6 +379,11 @@
     {
       "bill": "H.R. 1520",
       "date": "2026-12-12",
+      "text": "Signed by President."
+    },
+    {
+      "bill": "H.R. 1520",
+      "date": "2026-12-12",
       "text": "Signed into law (White House notice)."
     },
     {
@@ -389,7 +394,7 @@
     {
       "bill": "H.R. 1520",
       "date": "2026-12-11",
-      "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+      "text": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305. (consideration: CR S6393)"
     },
     {
       "bill": "H.R. 1520",

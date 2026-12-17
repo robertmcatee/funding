@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:00:32+00:00",
+  "generated_at": "2026-12-17T03:12:33+00:00",
   "last_discovery_at": "2026-12-16T23:00:32+00:00",
   "source": "U.S. Government Publishing Office (govinfo) Bill Status records and bill text, plus White House signing notices \u2014 primary sources only",
   "fiscal_year": 2027,
@@ -27,9 +27,14 @@
     "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
     "latest_action": {
       "date": "2026-12-12",
-      "text": "Signed by President."
+      "text": "Became Public Law No: 119-163."
     },
-    "laws": [],
+    "laws": [
+      {
+        "type": "Public Law",
+        "number": "119-163"
+      }
+    ],
     "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
     "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml",
     "stage": "Enacted",
@@ -39,6 +44,14 @@
       "title": "Congressional Bill H.R. 1520 Signed into Law"
     },
     "actions": [
+      {
+        "date": "2026-12-12",
+        "text": "Became Public Law No: 119-163."
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Became Public Law No: 119-163."
+      },
       {
         "date": "2026-12-12",
         "text": "Signed by President."
@@ -78,14 +91,6 @@
       {
         "date": "2026-12-11",
         "text": "Motion to waive all applicable budgetary discipline with respect to the measure made in Senate."
-      },
-      {
-        "date": "2026-12-11",
-        "text": "Point of order that Division I, section 101, of the measure, violates section 306 of the Congressional Budget Act raised in Senate."
-      },
-      {
-        "date": "2026-12-11",
-        "text": "Motion by Senator Thune to refer to Senate Committee on Appropriations with instructions to report back forthwith with the following amendment (SA 7053) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 in Senate."
       }
     ],
     "cr": {
@@ -113,9 +118,14 @@
       "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
       "latest_action": {
         "date": "2026-12-12",
-        "text": "Signed by President."
+        "text": "Became Public Law No: 119-163."
       },
-      "laws": [],
+      "laws": [
+        {
+          "type": "Public Law",
+          "number": "119-163"
+        }
+      ],
       "congress_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
       "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml",
       "stage": "Enacted",
@@ -125,6 +135,14 @@
         "title": "Congressional Bill H.R. 1520 Signed into Law"
       },
       "actions": [
+        {
+          "date": "2026-12-12",
+          "text": "Became Public Law No: 119-163."
+        },
+        {
+          "date": "2026-12-12",
+          "text": "Became Public Law No: 119-163."
+        },
         {
           "date": "2026-12-12",
           "text": "Signed by President."
@@ -164,14 +182,6 @@
         {
           "date": "2026-12-11",
           "text": "Motion to waive all applicable budgetary discipline with respect to the measure made in Senate."
-        },
-        {
-          "date": "2026-12-11",
-          "text": "Point of order that Division I, section 101, of the measure, violates section 306 of the Congressional Budget Act raised in Senate."
-        },
-        {
-          "date": "2026-12-11",
-          "text": "Motion by Senator Thune to refer to Senate Committee on Appropriations with instructions to report back forthwith with the following amendment (SA 7053) fell when cloture was invoked on the motion to concur in the House amendment to the Senate amendment to H.R. 1520 in Senate."
         }
       ],
       "cr": {
@@ -376,6 +386,11 @@
     }
   ],
   "recent": [
+    {
+      "bill": "H.R. 1520",
+      "date": "2026-12-12",
+      "text": "Became Public Law No: 119-163."
+    },
     {
       "bill": "H.R. 1520",
       "date": "2026-12-12",

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("funding-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the government funded? — Appropriations status</title>
 <meta name="description" content="A clean, ad-free tracker of federal funding: the current deadline, and where each of the 12 appropriations bills stands. Sourced only from Congress.gov / govinfo primary records.">
@@ -11,15 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
   /* U.S. Web Design System (USWDS) tokens: primary #005ea2, ink #1b1b1b, base greys */
-  :root[data-theme="light"]{--bg:#ffffff;--card:#f0f0f0;--head:#1b1b1b;--ink:#1b1b1b;--muted:#71767a;--line:#dfe1e2;--ok:#008817;--warn:#e5a000;--bad:#b50909;--accent:#005ea2;--passed:#005ea2;--jud-bg:#e7f6f8;--jud-line:#00bde3}
-  :root[data-theme="dark"]{--bg:#162e51;--card:#1a4480;--head:#ffffff;--ink:#f0f0f0;--muted:#aeb0b5;--line:#565c65;--ok:#70e17b;--warn:#ffbe2e;--bad:#fdb8ae;--accent:#73b3e7;--passed:#73b3e7;--jud-bg:#1a4480;--jud-line:#00bde3}
+  :root{--bg:#f0f0f0;--card:#ffffff;--head:#1b1b1b;--ink:#1b1b1b;--muted:#71767a;--line:#dfe1e2;--ok:#008817;--warn:#e5a000;--bad:#b50909;--accent:#005ea2;--passed:#005ea2;--jud-bg:#e7f6f8;--jud-line:#00bde3;--banner:#162e51}
   *{box-sizing:border-box} html,body{overflow-x:hidden} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .2s,color .2s}
   main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
-  header{border-bottom:3px solid var(--head);padding-bottom:14px;margin-bottom:24px}
+  header{background:var(--banner);color:#fff}
+  .head-in{max-width:880px;margin:0 auto;padding:22px 20px}
+  header h1{color:#fff}
+  header .sub{color:#aeb0b5}
   h1,h2{color:var(--head)}
   h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
-  #theme-toggle{float:right;background:var(--card);color:var(--head);border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:17px;line-height:1.2;cursor:pointer}
-  #theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
   .sub{color:var(--muted);margin:0}
   .status{font-size:clamp(20px,3.4vw,28px);font-weight:700;margin:22px 0 4px}
   .status.funded{color:var(--ok)} .status.gap{color:var(--bad)} .status.near{color:var(--warn)}
@@ -34,7 +33,7 @@
   tr:last-child td{border-bottom:0} .bill{white-space:nowrap;font-weight:600} .ag{color:var(--muted);font-size:13px}
   .stage{font-weight:700;white-space:nowrap} .stage.Enacted{color:var(--ok)} .stage.Passed{color:var(--passed)}
   footer{margin-top:26px;color:var(--muted);font-size:13px} a{color:var(--accent)}
-  .judiciary{background:var(--jud-bg);border:1px solid var(--jud-line);border-radius:4px;padding:16px;margin:0 0 26px}
+  .judiciary{background:var(--jud-bg);border:1px solid var(--line);border-left:8px solid var(--jud-line);border-radius:4px;padding:16px;margin:0 0 26px}
   .judiciary h2{font-size:18px;margin:0 0 4px} .judiciary p{margin:0}
   @media(max-width:640px){
     .grid{grid-template-columns:1fr 1fr}
@@ -51,12 +50,13 @@
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark">🌙</button>
+<header>
+  <div class="head-in">
     <h1>Is the government funded?</h1>
     <p class="sub">Federal appropriations, without the bloat. Primary sources only — no ads, no punditry.</p>
-  </header>
+  </div>
+</header>
+<main>
 
   <div id="status" class="status">Loading…</div>
   <div class="countlabel" id="countlabel">Time until funding runs out</div>
@@ -94,15 +94,6 @@
   </footer>
 </main>
 <script>
-const toggleBtn = document.getElementById("theme-toggle");
-function syncToggle(){ toggleBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"; }
-toggleBtn.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try{ localStorage.setItem("funding-theme", next); }catch(e){}
-  syncToggle();
-});
-syncToggle();
 const fmtDate = iso => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}) : "—";
 const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let D = null;

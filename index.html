@@ -6,16 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the government funded? — Appropriations status</title>
 <meta name="description" content="A clean, ad-free tracker of federal funding: the current deadline, and where each of the 12 appropriations bills stands. Sourced only from Congress.gov / govinfo primary records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-  /* Solarized (Ethan Schoonover): light = base3/base2, dark = base03/base02 */
-  :root[data-theme="light"]{--bg:#fdf6e3;--card:#eee8d5;--head:#073642;--ink:#586e75;--muted:#657b83;--line:#d3cbb0;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#268bd2;--passed:#268bd2;--jud-bg:#eee8d5;--jud-line:#268bd2}
-  :root[data-theme="dark"]{--bg:#002b36;--card:#073642;--head:#eee8d5;--ink:#93a1a1;--muted:#839496;--line:#586e75;--ok:#859900;--warn:#b58900;--bad:#dc322f;--accent:#2aa198;--passed:#268bd2;--jud-bg:#073642;--jud-line:#2aa198}
-  *{box-sizing:border-box} html,body{overflow-x:hidden} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .2s,color .2s}
+  /* U.S. Web Design System (USWDS) tokens: primary #005ea2, ink #1b1b1b, base greys */
+  :root[data-theme="light"]{--bg:#ffffff;--card:#f0f0f0;--head:#1b1b1b;--ink:#1b1b1b;--muted:#71767a;--line:#dfe1e2;--ok:#008817;--warn:#e5a000;--bad:#b50909;--accent:#005ea2;--passed:#005ea2;--jud-bg:#e7f6f8;--jud-line:#00bde3}
+  :root[data-theme="dark"]{--bg:#162e51;--card:#1a4480;--head:#ffffff;--ink:#f0f0f0;--muted:#aeb0b5;--line:#565c65;--ok:#70e17b;--warn:#ffbe2e;--bad:#fdb8ae;--accent:#73b3e7;--passed:#73b3e7;--jud-bg:#1a4480;--jud-line:#00bde3}
+  *{box-sizing:border-box} html,body{overflow-x:hidden} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .2s,color .2s}
   main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
   header{border-bottom:3px solid var(--head);padding-bottom:14px;margin-bottom:24px}
   h1,h2{color:var(--head)}
   h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
-  #theme-toggle{float:right;background:var(--card);color:var(--head);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:17px;line-height:1.2;cursor:pointer}
+  #theme-toggle{float:right;background:var(--card);color:var(--head);border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:17px;line-height:1.2;cursor:pointer}
   #theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
   .sub{color:var(--muted);margin:0}
   .status{font-size:clamp(20px,3.4vw,28px);font-weight:700;margin:22px 0 4px}
@@ -23,15 +26,15 @@
   .countdown{font-variant-numeric:tabular-nums;font-size:clamp(26px,8.2vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px;white-space:nowrap}
   .countlabel{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
   .card .n{font-size:34px;font-weight:800;line-height:1} .card .l{color:var(--muted);font-size:13px;margin-top:6px}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
   th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   tr:last-child td{border-bottom:0} .bill{white-space:nowrap;font-weight:600} .ag{color:var(--muted);font-size:13px}
   .stage{font-weight:700;white-space:nowrap} .stage.Enacted{color:var(--ok)} .stage.Passed{color:var(--passed)}
   footer{margin-top:26px;color:var(--muted);font-size:13px} a{color:var(--accent)}
-  .judiciary{background:var(--jud-bg);border:1px solid var(--jud-line);border-radius:10px;padding:16px;margin:0 0 26px}
+  .judiciary{background:var(--jud-bg);border:1px solid var(--jud-line);border-radius:4px;padding:16px;margin:0 0 26px}
   .judiciary h2{font-size:18px;margin:0 0 4px} .judiciary p{margin:0}
   @media(max-width:640px){
     .grid{grid-template-columns:1fr 1fr}
@@ -39,7 +42,7 @@
     main{padding:24px 14px 44px}
     thead{display:none}
     table{background:none;border:0;border-radius:0;overflow:visible}
-    tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+    tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:10px}
     td{display:block;border:0;padding:1px 0}
     td:nth-child(2),td:nth-child(3){display:inline-block;margin-right:16px;padding-top:5px;vertical-align:middle}
     tr:last-child td{border-bottom:0}
